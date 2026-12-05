@@ -1,0 +1,6 @@
+{
+  "name": "Pronote+",
+  "description": "Client Pronote avec thèmes personnalisables, couleurs d'accentuation et sauvegarde hors-ligne pour mobile et APK.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

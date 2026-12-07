@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Theme tokens (overridden dynamically by ThemeContext) */
+  --bg-canvas: #f3f6f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --text-primary: #0f172a;
+  --text-muted: #526071;
+  --border-subtle: #e2e8f0;
+  --sidebar-bg: #0e8a5d;
+  --sidebar-surface: #0b724c;
+  --sidebar-text: #ffffff;
+  --sidebar-text-muted: rgba(255, 255, 255, 0.78);
+  --accent: #0e8a5d;
+  --accent-hover: #0a6e4a;
+  --accent-soft: rgba(14, 138, 93, 0.12);
+  --accent-contrast: #ffffff;
+  --header-bg: #ffffff;
+  --neon-glow: none;
+  --gold: #e9ae0a;
+  --gold-contrast: #1a1400;
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: contain;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Pronote theme surface helpers */
+.theme-canvas {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--neon-glow);
+}
+
+.theme-surface-alt {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.theme-muted {
+  color: var(--text-muted);
+}
+
+.theme-border {
+  border-color: var(--border-subtle);
+}
+
+.theme-accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.theme-accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+
+.theme-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.theme-accent-text {
+  color: var(--accent);
+}
+
+.theme-accent-border {
+  border-color: var(--accent);
+}
+
+/* Christmas Snowfall Animation (subtle, compositor-only) */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(18px, 100vh, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  animation: snowfall linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Rayons de coins : une vraie hiérarchie au lieu d'un même arrondi partout */
+.rounded-2xl { border-radius: 0.75rem; }
+.rounded-xl { border-radius: 0.5rem; }
+.rounded-lg { border-radius: 0.375rem; }
+
+h1, h2, .font-display { letter-spacing: -0.015em; }
+
+.hmd-gold {
+  background-color: var(--gold);
+  color: var(--gold-contrast);
+}
+.hmd-gold:hover { filter: brightness(0.95); }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ───────── Thèmes avec fond (image, dégradé, motif) ───────── */
+html[data-has-backdrop] body {
+  background-color: transparent;
+}
+html[data-has-backdrop] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--theme-backdrop);
+}
+html[data-has-backdrop] .theme-canvas {
+  background-color: transparent;
+}
+/* Fond translucide : on floute ce qui passe derrière les cartes */
+html[data-theme-id='sakura'] .theme-surface,
+html[data-theme-id='galaxie'] .theme-surface,
+html[data-theme-id='verre'] .theme-surface,
+html[data-theme-id='verre'] .theme-surface-alt {
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+html[data-theme-id='verre'] .theme-surface {
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html[data-theme-id='verre'] body {
+  font-weight: 300;
+}
+html[data-theme-id='verre'] .font-display {
+  font-weight: 600;
+}
+
+/* Cahier d'école : titres manuscrits, cartes comme des feuilles */
+html[data-theme-id='cahier'] h1,
+html[data-theme-id='cahier'] h2,
+html[data-theme-id='cahier'] .font-display {
+  font-family: 'Caveat', 'Bradley Hand', cursive;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html[data-theme-id='cahier'] h1 {
+  background: linear-gradient(transparent 62%, rgba(255, 226, 59, 0.75) 62%, rgba(255, 226, 59, 0.75) 92%, transparent 92%);
+  display: inline;
+}
+html[data-theme-id='cahier'] .theme-surface {
+  box-shadow: 2px 3px 0 rgba(27, 45, 122, 0.12);
+}
+
+/* Pétales de sakura : petits, lents, discrets */
+.sakura-petal {
+  top: -20px;
+  border-radius: 150% 0 150% 0;
+  opacity: 0.7;
+  animation: petal-fall linear infinite;
+  will-change: transform;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.7; }
+  50% { transform: translate3d(60px, 50vh, 0) rotate(200deg); }
+  92% { opacity: 0.6; }
+  100% { transform: translate3d(-30px, 108vh, 0) rotate(400deg); opacity: 0; }
+}
+
+/* Étoiles filantes : traversent l'écran presque à l'horizontale */
+.shooting-star {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95));
+  box-shadow: 0 0 6px 1px rgba(200, 190, 255, 0.55);
+  opacity: 0;
+  animation: shoot linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes shoot {
+  0% { transform: translate3d(-200px, 0, 0) rotate(5deg); opacity: 0; }
+  1.5% { opacity: 1; }
+  9% { transform: translate3d(110vw, 9vh, 0) rotate(5deg); opacity: 0; }
+  100% { transform: translate3d(110vw, 9vh, 0) rotate(5deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-petal,
+  .shooting-star {
+    animation: none;
+    display: none;
+  }
+}
